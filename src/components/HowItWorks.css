@@ -1,0 +1,117 @@
+.how { background: var(--clr-surface); }
+
+.how__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.how__left {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: sticky;
+  top: 100px;
+}
+
+/* Phone mockup */
+.how__phone {
+  width: 220px;
+  background: #1a1a24;
+  border-radius: 28px;
+  border: 1px solid var(--clr-border);
+  padding: 16px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+}
+.how__phone-screen { display: flex; flex-direction: column; gap: 14px; }
+.how__phone-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  font-weight: 500;
+}
+.how__phone-map {
+  height: 120px;
+  background: #1f2030;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.how__phone-route {
+  position: absolute;
+  left: 20px; right: 20px; top: 50%;
+  height: 2px;
+  background: rgba(91,106,245,0.5);
+  transform: translateY(-50%);
+}
+.how__phone-tram {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  width: 28px; height: 14px;
+  background: var(--clr-primary);
+  border-radius: 4px;
+  transform: translateY(-50%);
+  animation: tramMove 3s ease-in-out infinite;
+}
+@keyframes tramMove {
+  0%, 100% { left: 35%; }
+  50% { left: 55%; }
+}
+.how__phone-card {
+  background: var(--clr-card);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.how__phone-card-line { font-size: 0.78rem; font-weight: 600; color: var(--clr-white); }
+.how__phone-card-bar { height: 4px; background: var(--clr-border); border-radius: 2px; overflow: hidden; }
+.how__phone-card-fill {
+  height: 100%;
+  width: 75%;
+  background: var(--clr-primary);
+  border-radius: 2px;
+}
+
+/* Steps */
+.how__steps { display: flex; flex-direction: column; gap: 0; }
+
+.how__step {
+  display: flex;
+  gap: 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--clr-border);
+  transition: var(--transition);
+  animation: fadeUp 0.5s var(--delay, 0s) ease both;
+}
+.how__step:last-child { border-bottom: none; }
+.how__step:hover .how__step-num { color: var(--clr-primary); }
+
+.how__step-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--clr-border);
+  line-height: 1;
+  min-width: 56px;
+  transition: color var(--transition);
+}
+
+.how__step-content { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.how__step-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-white);
+}
+.how__step-desc { font-size: 0.9rem; color: var(--clr-muted); line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .how__layout { grid-template-columns: 1fr; gap: 48px; }
+  .how__left { position: static; }
+  .how__phone { display: none; }
+}
